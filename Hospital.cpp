@@ -23,3 +23,42 @@ public:
         return x;
     }
 };
+
+
+// 3. Custom singly linked list: patients currently waiting for treatment.
+struct Node { 
+    int index; 
+    Node* next; 
+};
+class WaitingList {
+public:
+    Node* head = nullptr;
+    WaitingList() = default;
+    WaitingList(const WaitingList&) = delete;
+    WaitingList& operator=(const WaitingList&) = delete;
+    ~WaitingList() {
+        while (head) {
+            Node* temp = head;
+            head = head->next;
+            delete temp;
+        }
+    }
+    void add(int i) { 
+        head = new Node{i, head}; 
+    }
+    void remove(int i) {
+        Node* previous = nullptr;
+        Node* current = head;
+        while (current && current->index != i) {
+            previous = current;
+            current = current->next;
+        }
+        check(current != nullptr, "Patient missing from waiting list");
+        if (previous != nullptr) {
+            previous->next = current->next;
+        } else { 
+            head = current->next;
+        }
+        delete current;
+    }
+};
